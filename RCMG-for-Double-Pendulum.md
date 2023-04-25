@@ -4,7 +4,7 @@ import x_xy
 from x_xy import algorithms, render, utils
 import time
 
-def main(render: bool = False):
+def main(do_render: bool = False):
     """Tested on x_xy_v2 == 0.2.2"""
     # disable warnings
     utils.disable_jit_warn()
@@ -20,7 +20,7 @@ def main(render: bool = False):
     # batchsize, timesteps, two hinge joints
     assert qs.shape == (48, 2000, 2)
 
-    if render:
+    if do_render:
         # take the first trajectory from the 48
         x = xs[0]
         scene = render.VispyScene(sys.geoms)
